@@ -2,6 +2,7 @@ package com.example.demo.scheduler;
 
 import com.example.demo.model.Task;
 import com.example.demo.repository.TaskRepository;
+import com.example.demo.service.NotificationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
@@ -14,7 +15,9 @@ import java.util.List;
 public class ReminderSchedular {
 
     @Autowired
+    private NotificationService notificationService;
 
+    @Autowired
     private TaskRepository taskRepository;
 
     // Run every minute

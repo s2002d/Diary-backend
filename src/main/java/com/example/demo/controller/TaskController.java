@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@CrossOrigin(origins = "http://localhost:3000")
 @RestController
 @RequestMapping ("/api/task")
 
@@ -24,8 +25,8 @@ public class TaskController {
     }
 
     @PostMapping
-    public Task createTask(@RequestBody CreateTaskRequest request){
-        return taskService.createTask(request.getTitle(), request.getStartTime());
+    public Task createTask(@RequestBody Task task){
+        return taskService.createTask(task.getTitle(), task.getEstimatedStartTime());
     }
 
     @PutMapping("/{id}/complete")
@@ -33,8 +34,8 @@ public class TaskController {
         return taskService.completeTask(id);
     }
 
-//    @PutMapping("/{id}/start")
-//    public Object startTask(@PathVariable Long id){
-//        return taskService.startTask(id);
-//    }
+    @PutMapping("/{id}/start")
+    public Object startTask(@PathVariable Long id){
+        return taskService.startTask(id);
+    }
 }

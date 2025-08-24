@@ -27,7 +27,8 @@ public class TaskService {
         task.setStarted(false);
 
         task.setCreatedAt(LocalDateTime.now());
-        return taskRepository.save(task);
+        Task saved = taskRepository.save(task);
+        return saved;
     }
 
     public Task startTask(Long id){

@@ -54,7 +54,7 @@ public class Task {
         this.completed = completed;
     }
 
-    public boolean isStarted() {
+    public boolean isStarted(){
         return started;
     }
 
